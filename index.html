@@ -455,7 +455,39 @@ footer span { color: var(--v); }
 @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
 @keyframes float2 { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-8px) rotate(1deg); } }
 
-/* RESPONSIVE */
+/* HAMBURGER MENU */
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 32px;
+  height: 32px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  z-index: 1002;
+}
+.nav-hamburger span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--w);
+  border-radius: 2px;
+  transition: transform .3s ease, opacity .3s ease;
+}
+.nav-hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-hamburger.active span:nth-child(2) { opacity: 0; }
+.nav-hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* TOUCH: hide custom cursor */
+@media (pointer: coarse) {
+  .cursor, .cursor-ring { display: none !important; }
+  body, a, button, .faq-q, .week { cursor: auto !important; }
+}
+
+/* RESPONSIVE — TABLET */
 @media (max-width: 960px) {
   .hero-inner { grid-template-columns: 1fr; }
   .hero-visual { display: none; }
@@ -473,6 +505,140 @@ footer span { color: var(--v); }
   .wf-step { flex: 0 0 30%; margin-bottom: .5rem; }
   .wf-step::after { display: none; }
 }
+
+/* RESPONSIVE — MOBILE */
+@media (max-width: 768px) {
+  /* Nav — hamburger + slide-in menu */
+  .nav-hamburger { display: flex; }
+  nav { padding: 0 1rem; }
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 75vw;
+    max-width: 300px;
+    height: 100vh;
+    background: rgba(10,10,10,.97);
+    backdrop-filter: blur(24px);
+    flex-direction: column;
+    align-items: stretch;
+    padding: 5rem 1.5rem 2rem;
+    gap: 0;
+    transform: translateX(100%);
+    transition: transform .35s ease;
+    border-left: 1px solid rgba(123,47,255,.25);
+    z-index: 1001;
+  }
+  .nav-links.nav-open { transform: translateX(0); }
+  .nav-links a {
+    font-size: .9rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(255,255,255,.06);
+  }
+  .nav-cta {
+    margin-top: 1rem;
+    text-align: center;
+    padding: .7rem 1.1rem !important;
+    border-bottom: none !important;
+  }
+  .nav-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.5);
+    z-index: 1000;
+  }
+  .nav-overlay.nav-open { display: block; }
+
+  /* Hero */
+  .hero { min-height: auto; padding: 5rem 1rem 3rem; }
+  .hero-title { font-size: clamp(2.6rem, 10vw, 3.8rem); }
+  .hero-sub { font-size: .95rem; }
+  .hero-actions { flex-direction: column; gap: .75rem; }
+  .hero-actions .btn { text-align: center; width: 100%; }
+  .hero-proof { flex-direction: column; align-items: flex-start; gap: .7rem; }
+
+  /* Sections */
+  section { padding: 3.5rem 1rem; }
+  .inner, .inner-sm { padding: 0; }
+  .sh { font-size: clamp(2rem, 7vw, 2.8rem); }
+  .sd { font-size: .92rem; }
+
+  /* Urgence bar */
+  .urgence-bar { font-size: .7rem; padding: .6rem 1rem; }
+
+  /* Douleur */
+  .douleur-intro { font-size: 1.05rem; margin-bottom: 2rem; }
+  .douleur-bridge { padding: 1.25rem; }
+  .douleur-bridge p { font-size: .95rem; }
+
+  /* Stats */
+  .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 0; }
+  .stat { padding: .8rem; border-bottom: 1px solid rgba(255,255,255,.06); }
+  .stat:last-child { border-right: none; border-bottom: none; }
+  .stat-n { font-size: 2.2rem; }
+
+  /* Pour qui */
+  .pq-not { flex-direction: column; gap: .8rem; padding: 1.2rem; }
+
+  /* Programme */
+  .prog-intro { flex-direction: column; gap: .8rem; padding: 1.2rem; }
+  .week-left { padding: 1rem; }
+  .week-body { padding: 1rem; }
+  .workflow-box { padding: 1.2rem; }
+  .wf-step { flex: 0 0 45%; }
+
+  /* Projets */
+  .proj-card { flex-direction: column; gap: .8rem; padding: 1.25rem; }
+
+  /* Prix */
+  .prix-card { padding: 1.75rem 1.25rem; }
+  .prix-card.featured { margin-top: 0; }
+  .garantie { flex-direction: column; gap: .8rem; padding: 1.2rem; }
+  .bonus-list { padding: 1.2rem; }
+
+  /* Formateur */
+  .formateur-photo-wrap { flex-direction: column; align-items: center; }
+  .formateur-photo-frame { width: 200px; height: 240px; }
+  .formateur-badge-wrap { justify-content: center; }
+  .formateur-stats { flex-direction: column; }
+  .fs-sep { width: 100%; height: 1px; }
+
+  /* FAQ */
+  .faq-q { padding: 1rem 1.25rem; }
+  .faq-q h3 { font-size: .85rem; }
+  .faq-a p { padding: 0 1.25rem 1rem; font-size: .85rem; }
+
+  /* CTA */
+  .cta-section { padding: 4rem 1rem; }
+  .cta-title { font-size: clamp(2.4rem, 8vw, 3.5rem); }
+  .cta-pills { gap: .4rem; }
+  .pill { font-size: .65rem; padding: .25rem .65rem; }
+
+  /* Countdown */
+  .cd-grid { gap: .6rem; }
+  .cd-block { padding: 1rem 1.2rem; min-width: 70px; }
+  .cd-num { font-size: 2.8rem; }
+  .cd-sep { font-size: 2.5rem; }
+
+  /* Subpages */
+  .subpage-nav { padding: 0 1rem; }
+  .sp-title { font-size: 1rem; letter-spacing: 2px; }
+
+  /* WhatsApp */
+  .wa-float { bottom: 1.2rem; right: 1.2rem; width: 52px; height: 52px; }
+  .wa-tooltip { display: none; }
+}
+
+/* RESPONSIVE — SMALL PHONES */
+@media (max-width: 380px) {
+  .hero-title { font-size: 2.4rem; }
+  .hero-badge { font-size: .6rem; padding: .25rem .7rem; }
+  .stat-n { font-size: 1.8rem; }
+  .cd-block { min-width: 60px; padding: .8rem; }
+  .cd-num { font-size: 2.2rem; }
+  .prix-now { font-size: 2.8rem; }
+}
 </style>
 </head>
 <body>
@@ -484,12 +650,16 @@ footer span { color: var(--v); }
 <!-- NAV -->
 <nav>
   <div class="nav-logo">PIXEL<span>LAB</span> MASTER</div>
-  <div class="nav-links">
-    <a href="#" class="nav-link-sp" onclick="showPage('programme');return false;">Programme</a>
-    <a href="#" class="nav-link-sp" onclick="showPage('tarifs');return false;">Tarifs</a>
-    <a href="#" class="nav-link-sp" onclick="showPage('faq');return false;">FAQ</a>
+  <div class="nav-links" id="navLinks">
+    <a href="#" class="nav-link-sp" onclick="showPage('programme');closeNav();return false;">Programme</a>
+    <a href="#" class="nav-link-sp" onclick="showPage('tarifs');closeNav();return false;">Tarifs</a>
+    <a href="#" class="nav-link-sp" onclick="showPage('faq');closeNav();return false;">FAQ</a>
     <a href="https://mrkoffiformm.mychariow.shop/learnpixellab" target="_blank" class="nav-cta">Rejoindre →</a>
   </div>
+  <div class="nav-overlay" id="navOverlay" onclick="closeNav()"></div>
+  <button class="nav-hamburger" id="navHamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
 
 <!-- ═══ 1. HERO ═══ -->
@@ -884,6 +1054,30 @@ footer span { color: var(--v); }
 </a>
 
 <script>
+// Mobile nav
+const navHamburger = document.getElementById('navHamburger');
+const navLinks = document.getElementById('navLinks');
+const navOverlay = document.getElementById('navOverlay');
+function closeNav() {
+  navLinks.classList.remove('nav-open');
+  navOverlay.classList.remove('nav-open');
+  navHamburger.classList.remove('active');
+  document.body.style.overflow = '';
+}
+navHamburger.addEventListener('click', function() {
+  const open = navLinks.classList.toggle('nav-open');
+  navOverlay.classList.toggle('nav-open');
+  this.classList.toggle('active');
+  document.body.style.overflow = open ? 'hidden' : '';
+});
+
+// Hide custom cursor on touch
+if ('ontouchstart' in window || navigator.maxTouchPoints > 0) {
+  document.getElementById('cur').style.display = 'none';
+  document.getElementById('curR').style.display = 'none';
+  document.body.style.cursor = 'auto';
+}
+
 // Cursor
 const cur = document.getElementById('cur'), curR = document.getElementById('curR');
 let mx=0,my=0,rx=0,ry=0;
